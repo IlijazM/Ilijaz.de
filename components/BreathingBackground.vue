@@ -32,6 +32,8 @@ export default {
 
     this.setupRenderer();
     this.render();
+
+    window.addEventListener("resize", this.resize);
   },
   methods: {
     setupCamera() {
@@ -56,12 +58,8 @@ export default {
       this.scene.add(this.directionalLight);
     },
     testScene() {
-      //       let material = new THREE.LineBasicMaterial({ color: 0x00ac00 });
-      let material = new THREE.MeshPhongMaterial({ color: 0x777777 });
-      material = new THREE.MeshPhongMaterial({
-        // color: 0x006600,
+      let material = new THREE.MeshLambertMaterial({
         vertexColors: THREE.VertexColors
-        // wireframe: true
       });
 
       let vertices = [];
@@ -123,7 +121,7 @@ export default {
     },
     setupRenderer() {
       this.renderer = new THREE.WebGLRenderer({ antialias: true });
-      this.renderer.setClearColor("#333333");
+      this.renderer.setClearColor("#111111");
       this.renderer.setSize(window.innerWidth, window.innerHeight);
       this.renderer.gammaFactor = 1.5;
       this.renderer.gammaOutput = true;
@@ -156,6 +154,12 @@ export default {
       this.bgm.geometry.computeFaceNormals();
 
       this.renderer.render(this.scene, this.camera);
+    },
+    resize() {
+      this.camera.aspect = window.innerWidth / window.innerHeight;
+      this.camera.updateProjectionMatrix();
+
+      this.renderer.setSize(window.innerWidth, window.innerHeight);
     }
   }
 };
