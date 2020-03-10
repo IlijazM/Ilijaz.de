@@ -1,27 +1,23 @@
 <template>
   <div class="container">
     <div>
-      <logo />
-      <h1 class="title">ilijaz</h1>
-      <h2 class="subtitle">My funkadelic Nuxt.js project</h2>
-      <div class="links">
-        <nuxt-link to="three">Three</nuxt-link>
-      </div>
+      <BreathingBackground />
+      <h1>Ilijaz Mehmedovic</h1>
     </div>
   </div>
 </template>
 
 <script>
-import Logo from "~/components/Logo.vue";
+import BreathingBackground from "~/components/BreathingBackground.vue";
 
 export default {
   components: {
-    Logo
+    BreathingBackground
   }
 };
 </script>
 
-<style>
+<style scoped>
 .container {
   margin: 0 auto;
   min-height: 100vh;
@@ -31,23 +27,11 @@ export default {
   text-align: center;
 }
 
-.title {
-  display: block;
-  font-weight: 300;
-  font-size: 100px;
-  color: #35495e;
-  letter-spacing: 1px;
-}
+h1 {
+  z-index: 1;
 
-.subtitle {
-  font-weight: 300;
-  font-size: 42px;
-  color: #526488;
-  word-spacing: 5px;
-  padding-bottom: 15px;
-}
+  font-size: 5vh;
 
-.links {
-  padding-top: 15px;
+  color: white;
 }
 </style>
