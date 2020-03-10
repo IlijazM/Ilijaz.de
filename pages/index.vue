@@ -1,8 +1,16 @@
 <template>
-  <div class="container">
-    <div>
-      <BreathingBackground />
-      <h1>Ilijaz Mehmedovic</h1>
+  <div>
+    <div class="container">
+      <div>
+        <BreathingBackground />
+        <h1>Ilijaz Mehmedovic</h1>
+      </div>
+    </div>
+
+    <div class="distance"></div>
+
+    <div class="content">
+      <article>HELLO</article>
     </div>
   </div>
 </template>
@@ -18,18 +26,9 @@ export default {
 </script>
 
 <style scoped>
-.container {
-  margin: 0 auto;
-  min-height: 100vh;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
 h1 {
   z-index: 1;
+  width: 100vw;
 
   font-size: 5vh;
 

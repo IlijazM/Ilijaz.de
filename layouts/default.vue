@@ -35,4 +35,29 @@ html {
   box-sizing: border-box;
   margin: 0;
 }
+
+.container {
+  position: fixed;
+
+  z-index: -10;
+
+  margin: 0 auto;
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.distance {
+  height: 100vh;
+}
+
+.content {
+  width: 100%;
+  height: 100vh;
+
+  background: #333;
+}
 </style>
