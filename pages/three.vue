@@ -17,7 +17,10 @@ export default {
       transform_controls: null,
 
       assets: [],
-      gltf_clicked_name: ""
+      gltf_clicked_name: "",
+
+      time: 0,
+      randomIndices: []
     };
   },
   mounted() {
@@ -33,7 +36,7 @@ export default {
   methods: {
     setupCamera() {
       this.camera = new THREE.PerspectiveCamera(
-        75,
+        140,
         window.innerWidth / window.innerHeight,
         0.1,
         1000
@@ -44,10 +47,10 @@ export default {
       this.scene = new THREE.Scene();
     },
     setupLight() {
-      this.ambientLight = new THREE.AmbientLight(0xffffff);
-      this.directionalLight = new THREE.DirectionalLight();
+      this.ambientLight = new THREE.AmbientLight(0x222222, 0.1);
+      this.directionalLight = new THREE.DirectionalLight(0xffffff, 0.2);
 
-      this.directionalLight.position.set(1, 1, -1);
+      this.directionalLight.position.set(10, 10, 1);
 
       this.scene.add(this.ambientLight);
       this.scene.add(this.directionalLight);
@@ -55,6 +58,11 @@ export default {
     testScene() {
       //       let material = new THREE.LineBasicMaterial({ color: 0x00ac00 });
       let material = new THREE.MeshPhongMaterial({ color: 0x777777 });
+      material = new THREE.MeshPhongMaterial({
+        // color: 0x006600,
+        vertexColors: THREE.VertexColors
+        // wireframe: true
+      });
 
       let vertices = [];
       let indices = [];
@@ -63,16 +71,19 @@ export default {
 
       var geometry = new THREE.Geometry();
 
-      const width = 100;
-      const height = 100;
+      geometry.colorsNeedUpdate = true;
+
+      const width = 25;
+      const height = 15;
+      const color = 0x333333;
 
       for (let x = 0; x < width; x++) {
         for (let y = 0; y < height; y++) {
           geometry.vertices.push(
             new THREE.Vector3(
-              x - width / 2 + 0.5,
-              Math.random() * 2 - 5,
-              -y + 2
+              (x - width / 2 + 0.5) * 80,
+              (-y + height / 2) * 80,
+              Math.random() * 15
             )
           );
         }
@@ -81,14 +92,32 @@ export default {
       for (let x = 0; x < width - 1; x++) {
         for (let y = 0; y < height - 1; y++) {
           let i = y + x * height;
-          geometry.faces.push(new THREE.Face3(i, i + height + 1, i + 1));
-          geometry.faces.push(new THREE.Face3(i, i + height, i + height + 1));
+          let face;
+
+          face = new THREE.Face3(i + height + 1, i, i + 1);
+          face.vertexColors.push(
+            new THREE.Color(color),
+            new THREE.Color(color),
+            new THREE.Color(color)
+          );
+          geometry.faces.push(face);
+
+          face = new THREE.Face3(i + height, i, i + height + 1);
+          face.vertexColors.push(
+            new THREE.Color(color),
+            new THREE.Color(color),
+            new THREE.Color(color)
+          );
+          geometry.faces.push(face);
         }
       }
 
       geometry.computeFaceNormals();
 
       let mesh = new THREE.Mesh(geometry, material);
+      mesh.translateZ(-150);
+
+      this.bgm = mesh;
 
       this.scene.add(mesh);
     },
@@ -102,6 +131,30 @@ export default {
     },
     render() {
       requestAnimationFrame(this.render);
+
+      if (this.time % 100 == 0) {
+        this.randomIndices = [];
+        for (let i = 0; i < 100; i++) {
+          this.randomIndices.push(
+            Math.floor(Math.random() * this.bgm.geometry.vertices.length)
+          );
+        }
+      }
+
+      this.time++;
+
+      for (let i = 0; i < this.randomIndices.length; i++) {
+        let el = this.bgm.geometry.vertices[this.randomIndices[i]];
+        el.z += Math.sin(this.time / 40) * 0.04;
+
+        if (el.z > 15) el.z = 15;
+        if (el.z < -15) el.z = -15;
+      }
+
+      this.bgm.geometry.verticesNeedUpdate = true;
+      this.bgm.geometry.normalsNeedUpdate = true;
+      this.bgm.geometry.computeFaceNormals();
+
       this.renderer.render(this.scene, this.camera);
     }
   }
