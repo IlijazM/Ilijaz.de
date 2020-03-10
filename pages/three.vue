@@ -4,6 +4,7 @@
 
 <script>
 import * as THREE from "three";
+import { InstancedInterleavedBuffer } from "three";
 
 export default {
   data() {
@@ -37,7 +38,7 @@ export default {
         0.1,
         1000
       );
-      this.camera.position.set(0, 2, 2);
+      this.camera.position.set(0, 2, 5);
     },
     setupScene() {
       this.scene = new THREE.Scene();
@@ -52,18 +53,48 @@ export default {
       this.scene.add(this.directionalLight);
     },
     testScene() {
-      var geometry = new THREE.BoxBufferGeometry();
-      var material = new THREE.MeshPhongMaterial({ color: 0x777777 });
-      this.cube = new THREE.Mesh(geometry, material);
+      //       let material = new THREE.LineBasicMaterial({ color: 0x00ac00 });
+      let material = new THREE.MeshPhongMaterial({ color: 0x777777 });
 
-      this.cube.translateY(1.2);
-      this.cube.translateZ(-2);
+      let vertices = [];
+      let indices = [];
 
-      this.scene.add(this.cube);
+      let i = 0;
+
+      var geometry = new THREE.Geometry();
+
+      const width = 100;
+      const height = 100;
+
+      for (let x = 0; x < width; x++) {
+        for (let y = 0; y < height; y++) {
+          geometry.vertices.push(
+            new THREE.Vector3(
+              x - width / 2 + 0.5,
+              Math.random() * 2 - 5,
+              -y + 2
+            )
+          );
+        }
+      }
+
+      for (let x = 0; x < width - 1; x++) {
+        for (let y = 0; y < height - 1; y++) {
+          let i = y + x * height;
+          geometry.faces.push(new THREE.Face3(i, i + height + 1, i + 1));
+          geometry.faces.push(new THREE.Face3(i, i + height, i + height + 1));
+        }
+      }
+
+      geometry.computeFaceNormals();
+
+      let mesh = new THREE.Mesh(geometry, material);
+
+      this.scene.add(mesh);
     },
     setupRenderer() {
       this.renderer = new THREE.WebGLRenderer({ antialias: true });
-      this.renderer.setClearColor("#dbdbdb");
+      this.renderer.setClearColor("#333333");
       this.renderer.setSize(window.innerWidth, window.innerHeight);
       this.renderer.gammaFactor = 1.5;
       this.renderer.gammaOutput = true;
@@ -72,8 +103,6 @@ export default {
     render() {
       requestAnimationFrame(this.render);
       this.renderer.render(this.scene, this.camera);
-
-      this.cube.rotateY(0.1);
     }
   }
 };
