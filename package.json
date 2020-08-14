@@ -1,19 +1,15 @@
 {
-  "name": "ilijaz",
-  "version": "1.0.0",
-  "description": "My funkadelic Nuxt.js project",
-  "author": "IlijazM",
+  "name": "my-app",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "nuxt",
-    "build": "nuxt build",
-    "start": "nuxt start",
-    "generate": "nuxt generate"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
   },
   "dependencies": {
-    "@nuxtjs/axios": "^5.3.6",
-    "nuxt": "^2.0.0",
-    "three": "^0.114.0"
-  },
-  "devDependencies": {}
+    "next": "9.5.2",
+    "react": "16.13.1",
+    "react-dom": "16.13.1"
+  }
 }
