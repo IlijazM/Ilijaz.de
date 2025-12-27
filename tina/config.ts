@@ -1,4 +1,5 @@
-import { defineConfig } from 'tinacms';
+import { defineConfig, type Template } from 'tinacms';
+import { templates } from './templates/templates.ts';
 
 // Your hosting provider likely exposes this as an environment variable
 const branch = process.env.GITHUB_BRANCH || process.env.VERCEL_GIT_COMMIT_REF || process.env.HEAD || 'main';
@@ -10,6 +11,8 @@ export default defineConfig({
   clientId: process.env.NEXT_PUBLIC_TINA_CLIENT_ID,
   // Get this from tina.io
   token: process.env.TINA_TOKEN,
+
+  contentApiUrlOverride: process.env.TINA_PUBLIC_IS_LOCAL === 'true' ? 'http://localhost:4001/graphql' : undefined,
 
   build: {
     outputFolder: 'admin',
@@ -37,10 +40,11 @@ export default defineConfig({
             required: true,
           },
           {
-            type: 'rich-text',
-            name: 'body',
-            label: 'Body',
-            isBody: true,
+            type: 'object',
+            name: 'content',
+            label: 'Content',
+            list: true,
+            templates,
           },
         ],
       },

@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { client } from '../../tina/__generated__/client';
 import Layout from '../components/Layout.astro';
+import { Page } from './Page.tsx';
 
 export const getStaticPaths = (async () => {
   const pagesConnection = await client.queries.pagesConnection();
@@ -14,9 +15,9 @@ export const getStaticPaths = (async () => {
 const { slug } = Astro.params;
 
 const page = await client.queries.pages({ relativePath: `${slug}.md` });
-const pageData = page.data.pages;
+const pageData = page.data;
 ---
 
-<Layout title={pageData.title}>
-  <h1>{pageData.title}</h1>
+<Layout title={page.data.pages.title}>
+  <Page client:load query={page.query} variables={page.variables} data={page.data} />
 </Layout>
