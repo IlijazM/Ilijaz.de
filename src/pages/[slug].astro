@@ -1,0 +1,22 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { client } from '../../tina/__generated__/client';
+import Layout from '../components/Layout.astro';
+
+export const getStaticPaths = (async () => {
+  const pagesConnection = await client.queries.pagesConnection();
+  const pages = pagesConnection.data.pagesConnection.edges!.map((page) => {
+    return { slug: page?.node?._sys.filename };
+  });
+  return pages.map((page) => ({ params: page }));
+}) satisfies GetStaticPaths;
+
+const { slug } = Astro.params;
+
+const page = await client.queries.pages({ relativePath: `${slug}.md` });
+const pageData = page.data.pages;
+---
+
+<Layout title={pageData.title}>
+  <h1>{pageData.title}</h1>
+</Layout>
