@@ -24,6 +24,11 @@ const Page: Collection = {
   },
   fields: [
     {
+      type: "string",
+      name: "title",
+      label: "Title",
+    },
+    {
       type: 'object',
       list: true,
       name: 'blocks',
